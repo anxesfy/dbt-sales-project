@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Вітрина даних, що містить інформацію про кожну унікальну продажу."
+
+    columns:
+      - name: reference_id
+        tests:
+          - unique
+          - not_null
+
+      - name: sales_agent_name
+        tests:
+          - not_null
+
+      - name: source
+        tests:
+          - accepted_values:
+              values: ['Chat', 'Call', 'N/A', 'From Support', 'Ticket']
